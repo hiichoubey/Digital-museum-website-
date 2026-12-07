@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Virasat Digital Museum</title>
+<style>
+:root{--bg:#e9ede8;--ink:#17262b;--panel:#f7f9f6;--line:#c3ccc4;--mute:#56666a;--cu:#2a6b5e;--ochre:#a8741a;--bar:#17262b;--barink:#e9ede8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101a1d;--ink:#e3eae4;--panel:#192629;--line:#33474b;--mute:#98a9a9;--cu:#6fc3b0;--ochre:#d9a548;--bar:#0a1114;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101a1d;--ink:#e3eae4;--panel:#192629;--line:#33474b;--mute:#98a9a9;--cu:#6fc3b0;--ochre:#d9a548;--bar:#0a1114;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Segoe UI",system-ui,sans-serif}
+h1,h2,h3{font-family:"Palatino Linotype",Palatino,"Book Antiqua",serif;line-height:1.2;font-weight:600}
+a{color:var(--cu)}
+header{background:var(--bar);color:#e9ede8;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem;padding:.7rem 1.2rem}
+.brand{font:600 1.35rem "Palatino Linotype",Palatino,serif;color:#e9ede8;text-decoration:none}
+nav ul{list-style:none;display:flex;flex-wrap:wrap;gap:1.1rem;margin:0;padding:0}
+nav a{color:#e9ede8;text-decoration:none;border-bottom:2px solid transparent;padding:.15rem 0}
+nav a.on,nav a:hover{border-bottom-color:var(--ochre)}
+button,.btn{font:inherit;background:var(--cu);color:#fff;border:0;border-radius:2px;padding:.5rem 1rem;cursor:pointer;text-decoration:none;display:inline-block}
+:root[data-theme="dark"] button,:root[data-theme="dark"] .btn{color:#0a1114}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) button,:root:not([data-theme="light"]) .btn{color:#0a1114}}
+.ghost{background:transparent;color:var(--cu);border:1px solid var(--cu)}
+#menu{display:none}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--ochre);outline-offset:2px}
+main{max-width:1060px;margin:0 auto;padding:1.4rem}
+.page{display:none}.page.on{display:block}
+.hero{display:flex;flex-wrap:wrap;gap:2rem;align-items:center;padding:1.5rem 0 2rem}
+.hero>div{flex:1 1 320px}
+.hero h1{font-size:2.6rem;margin:.2rem 0 .8rem}
+.label{border:1px solid var(--ink);padding:1rem 1.2rem;background:var(--panel);flex:1 1 280px;max-width:360px}
+.label img{width:100%;display:block;margin-bottom:.8rem}
+.label dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:.2rem .8rem;font-size:.9rem}
+.label dt{color:var(--mute)}.label dd{margin:0}
+.grid{display:flex;flex-wrap:wrap;gap:1rem;margin:1rem 0}
+.card{flex:1 1 220px;max-width:250px;background:var(--panel);border:1px solid var(--line);padding:.7rem}
+.card img{width:100%;display:block}
+.card h3{font-size:1.05rem;margin:.5rem 0 .1rem}
+.card p{margin:.1rem 0 .5rem;font-size:.88rem;color:var(--mute)}
+.tabs{display:flex;flex-wrap:wrap;gap:.3rem;border-bottom:2px solid var(--ink)}
+.tabs button{background:transparent;color:var(--ink);border:1px solid var(--line);border-bottom:0}
+.tabs button.on{background:var(--ink);color:var(--bg)}
+.tools{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;margin:1rem 0}
+input,select,textarea{font:inherit;width:100%;padding:.45rem;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:2px}
+.tools input,.tools select{width:auto;min-width:190px}
+table{width:100%;border-collapse:collapse;background:var(--panel);font-size:.92rem}
+caption{text-align:left;color:var(--mute);padding:.4rem 0}
+th,td{border:1px solid var(--line);padding:.45rem .6rem;text-align:left}
+th{background:var(--bar);color:#e9ede8}
+.scroll{overflow-x:auto}
+.catnav{display:flex;flex-wrap:wrap;gap:.8rem;margin:1rem 0}
+.catnav a{flex:1 1 200px;padding:.9rem;border:1px solid var(--line);background:var(--panel);color:var(--ink);text-decoration:none}
+.catnav strong{display:block;color:var(--cu);font-family:Palatino,serif;font-size:1.1rem}
+form{max-width:500px}label{display:block;font-weight:600;margin:.8rem 0 .2rem}
+.err{color:#b3261e;font-size:.85rem;min-height:1.1rem}
+:root[data-theme="dark"] .err{color:#ff9a90}
+.bad{border-color:#b3261e}
+.ok{display:none;padding:.6rem;border:1px solid var(--cu)}
+pre{background:var(--panel);border:1px solid var(--line);padding:1rem;overflow:auto;max-height:320px;font-size:.82rem}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;padding:1rem;z-index:9}
+.modal.open{display:flex}
+.box{background:var(--panel);max-width:480px;width:100%;padding:1rem}
+.box img{width:100%}
+footer{text-align:center;color:var(--mute);border-top:1px solid var(--line);padding:1.1rem;font-size:.88rem}
+@media(max-width:700px){#menu{display:block}nav{width:100%}nav ul{display:none;flex-direction:column}nav ul.open{display:flex}.hero h1{font-size:2rem}}
+</style>
+</head>
+<body>
+<header>
+<a class="brand" href="#home">Virasat Digital Museum</a>
+<button id="menu" aria-label="Toggle menu">Menu</button>
+<nav aria-label="Main"><ul id="navList">
+<li><a href="#home">Home</a></li><li><a href="#collections">Collections</a></li><li><a href="#galleries">Virtual galleries</a></li><li><a href="#artifacts">Artifacts</a></li><li><a href="#categories">Categories</a></li><li><a href="#xml">XML data</a></li><li><a href="#contact">Contact</a></li>
+</ul></nav>
+<button id="theme" class="ghost" style="color:#e9ede8;border-color:#e9ede8">Dark mode</button>
+</header>
+<main>
+
+<section class="page" id="home">
+<div class="hero">
+<div>
+<h1>Eight objects, three rooms, four thousand years</h1>
+<p>Virasat is an online museum. Walk the galleries, search the catalogue, or browse by category. Every object has a short label written for visitors, not specialists.</p>
+<p><a class="btn" href="#galleries">Enter the galleries</a> <a class="btn ghost" href="#artifacts">Search artifacts</a></p>
+</div>
+<article class="label" id="dayBox"></article>
+</div>
+<h2>Where to start</h2>
+<ul>
+<li><a href="#collections">Historical collections</a>, grouped by period</li>
+<li><a href="#galleries">Virtual galleries</a>, one tab per room</li>
+<li><a href="#artifacts">Artifact descriptions</a>, with search and filter</li>
+<li><a href="#categories">Category navigation</a>, with counts</li>
+</ul>
+</section>
+
+<section class="page" id="collections">
+<h1>Historical collections</h1>
+<p>Objects are grouped by the era they come from.</p>
+<div id="colList"></div>
+<div class="scroll"><table><caption>Objects per period</caption><thead><tr><th>Period</th><th>Objects</th></tr></thead><tbody id="colTable"></tbody></table></div>
+</section>
+
+<section class="page" id="galleries">
+<h1>Virtual galleries</h1>
+<p>Pick a room, then select an object to read its label.</p>
+<div class="tabs" id="tabs"></div>
+<div id="rooms"></div>
+</section>
+
+<section class="page" id="artifacts">
+<h1>Artifact descriptions</h1>
+<div class="tools">
+<input type="search" id="q" placeholder="Search by name or origin" aria-label="Search artifacts">
+<select id="cf" aria-label="Filter by category"></select>
+<span id="count"></span>
+</div>
+<div class="scroll"><table><caption>Catalogue of objects on display</caption>
+<thead><tr><th>ID</th><th>Name</th><th>Category</th><th>Origin</th><th>Period</th><th>Material</th><th>Room</th></tr></thead><tbody id="tbody"></tbody></table></div>
+<p id="none" hidden>No object matches. Clear the search or choose All categories.</p>
+<div class="grid" id="artCards"></div>
+</section>
+
+<section class="page" id="categories">
+<h1>Browse by category</h1>
+<div class="catnav" id="catNav"></div>
+<div id="catList"></div>
+</section>
+
+<section class="page" id="xml">
+<h1>Museum data in XML</h1>
+<p>The catalogue is stored as an XML document. This page parses it, checks that it is well-formed and counts the records. Paste your own XML below to test it.</p>
+<p><button id="parseBtn">Check the museum XML</button></p>
+<p id="xmlStatus" role="status"></p>
+<pre id="xmlOut"></pre>
+<label for="xmlIn">Test your own XML</label>
+<textarea id="xmlIn" rows="5">&lt;museum&gt;&lt;artifact id="1"&gt;Test&lt;/artifact&gt;&lt;/museum&gt;</textarea>
+<p><button id="checkBtn" class="ghost">Check this XML</button></p>
+<p id="xmlCheck" role="status"></p>
+</section>
+
+<section class="page" id="contact">
+<h1>Plan a visit or send feedback</h1>
+<form id="form" novalidate>
+<label for="name">Full name</label><input id="name" name="name"><div class="err"></div>
+<label for="email">Email</label><input id="email" name="email" type="email"><div class="err"></div>
+<label for="phone">Phone (10 digits)</label><input id="phone" name="phone" type="tel"><div class="err"></div>
+<label for="topic">Topic</label><select id="topic" name="topic"><option value="">Choose one</option><option>Guided online tour</option><option>School group</option><option>Question about an object</option><option>Feedback</option></select><div class="err"></div>
+<label for="msg">Message (at least 20 characters)</label><textarea id="msg" name="msg" rows="4"></textarea><div class="err"></div>
+<p><button type="submit">Send message</button></p>
+<p class="ok" id="ok" role="status"></p>
+</form>
+</section>
+
+</main>
+<footer>&copy; 2026 Virasat Digital Museum. Web Technology Lab project.</footer>
+<div class="modal" id="modal"><div class="box"><img id="mImg" alt=""><h3 id="mT"></h3><p id="mD"></p><button id="mX">Close</button></div></div>
+
+<script type="text/plain" id="xmlData"><?xml version="1.0" encoding="UTF-8"?>
+<museum name="Virasat Digital Museum">
+  <category id="ancient" title="Ancient civilisations">
+    <artifact id="A101" era="Early civilisations" shape="person" c1="#6b4a35" c2="#c9a27c">
+      <name>Dancing Girl of Mohenjo-daro</name><origin>Indus Valley</origin><period>c. 2500 BCE</period><material>Bronze</material><room>Gallery 1</room>
+      <description>A small bronze figure cast by the lost-wax method, with a confident stance and an arm covered in bangles.</description>
+    </artifact>
+    <artifact id="A102" era="Early civilisations" shape="mask" c1="#b8923a" c2="#2f4b7c">
+      <name>Mask of Tutankhamun</name><origin>Egypt</origin><period>c. 1323 BCE</period><material>Gold, lapis lazuli</material><room>Gallery 1</room>
+      <description>A funerary mask placed over the mummy of a young pharaoh to protect and identify him in the afterlife.</description>
+    </artifact>
+    <artifact id="A103" era="Classical world" shape="person" c1="#9c5b3c" c2="#d7b7a0">
+      <name>Terracotta Army figure</name><origin>China</origin><period>c. 210 BCE</period><material>Terracotta</material><room>Gallery 2</room>
+      <description>One of thousands of life-size soldiers buried near the tomb of Qin Shi Huang, each with individual features.</description>
+    </artifact>
+  </category>
+  <category id="sculpture" title="Sculpture and monuments">
+    <artifact id="S201" era="Classical world" shape="arch" c1="#8f8672" c2="#e4dcc8">
+      <name>Lion Capital of Ashoka</name><origin>Sarnath, India</origin><period>c. 250 BCE</period><material>Polished sandstone</material><room>Gallery 2</room>
+      <description>Four lions standing back to back on a pillar top. It later became India’s national emblem.</description>
+    </artifact>
+    <artifact id="S202" era="Medieval period" shape="ring" c1="#4f4a3a" c2="#c9b66b">
+      <name>Chola Nataraja</name><origin>Tamil Nadu, India</origin><period>c. 11th century CE</period><material>Bronze</material><room>Gallery 3</room>
+      <description>Shiva as lord of the dance inside a ring of flames, cast in the workshops of the Chola kingdom.</description>
+    </artifact>
+  </category>
+  <category id="writing" title="Writing and records">
+    <artifact id="W301" era="Classical world" shape="rect" c1="#6f6556" c2="#d4cab6">
+      <name>Rosetta Stone</name><origin>Egypt</origin><period>196 BCE</period><material>Granodiorite</material><room>Gallery 3</room>
+      <description>A decree carved in three scripts. It gave scholars the key to reading Egyptian hieroglyphs.</description>
+    </artifact>
+  </category>
+  <category id="science" title="Science and warfare">
+    <artifact id="X401" era="Classical world" shape="gear" c1="#3f6b5c" c2="#c3d6cb">
+      <name>Antikythera Mechanism</name><origin>Greece</origin><period>c. 100 BCE</period><material>Bronze</material><room>Gallery 3</room>
+      <description>A hand-cranked gear device recovered from a shipwreck, used to predict eclipses and calendar cycles.</description>
+    </artifact>
+    <artifact id="X402" era="Medieval period" shape="mask" c1="#59606b" c2="#c8ccd2">
+      <name>Sutton Hoo helmet</name><origin>England</origin><period>c. 625 CE</period><material>Iron, tin, bronze</material><room>Gallery 2</room>
+      <description>An Anglo-Saxon helmet from a ship burial, rebuilt from hundreds of fragments.</description>
+    </artifact>
+  </category>
+</museum></script>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var raw = $("xmlData").textContent.trim();
+
+  // Parse the XML into a JavaScript array (DOM manipulation source)
+  var xdoc = new DOMParser().parseFromString(raw, "application/xml");
+  var data = [], cats = [];
+  Array.prototype.forEach.call(xdoc.getElementsByTagName("category"), function (c) {
+    cats.push({ id: c.getAttribute("id"), title: c.getAttribute("title") });
+    Array.prototype.forEach.call(c.getElementsByTagName("artifact"), function (a) {
+      var t = function (n) { return a.getElementsByTagName(n)[0].textContent; };
+      data.push({ id: a.getAttribute("id"), era: a.getAttribute("era"), shape: a.getAttribute("shape"),
+        c1: a.getAttribute("c1"), c2: a.getAttribute("c2"), cat: c.getAttribute("id"), catTitle: c.getAttribute("title"),
+        name: t("name"), origin: t("origin"), period: t("period"), material: t("material"), room: t("room"), desc: t("description") });
+    });
+  });
+
+  // Illustration for each object, drawn as an inline SVG
+  var shapes = {
+    rect: '<rect x="70" y="50" width="100" height="120" rx="6" fill="A"/><path d="M85 80h70M85 100h70M85 120h50M85 140h60" stroke="B" stroke-width="4"/>',
+    person: '<circle cx="120" cy="70" r="24" fill="A"/><path d="M80 175c0-45 15-80 40-80s40 35 40 80z" fill="A"/>',
+    arch: '<path d="M70 175V95a50 50 0 0 1 100 0v80z" fill="A"/><rect x="60" y="175" width="120" height="12" fill="A"/>',
+    mask: '<path d="M120 40c40 0 55 35 50 80-5 35-25 60-50 60s-45-25-50-60c-5-45 10-80 50-80z" fill="A"/><path d="M95 95h18M127 95h18M120 110v25" stroke="B" stroke-width="5"/>',
+    ring: '<circle cx="120" cy="115" r="62" fill="none" stroke="A" stroke-width="10"/><circle cx="120" cy="115" r="14" fill="A"/>',
+    gear: '<circle cx="120" cy="115" r="55" fill="A"/><circle cx="120" cy="115" r="22" fill="B"/><path d="M120 50v20M120 160v20M55 115h20M165 115h20" stroke="A" stroke-width="8"/>'
+  };
+  function pic(a) {
+    var s = shapes[a.shape].replace(/"A"/g, '"' + a.c1 + '"').replace(/"B"/g, '"' + a.c2 + '"');
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 220"><rect width="240" height="220" fill="' + a.c2 + '"/>' + s + '</svg>';
+    return "data:image/svg+xml," + encodeURIComponent(svg);
+  }
+  function card(a) {
+    var d = document.createElement("article");
+    d.className = "card";
+    d.innerHTML = '<img src="' + pic(a) + '" alt="' + a.name + '"><h3>' + a.name + '</h3><p>' + a.origin + ', ' + a.period + '</p>';
+    var b = document.createElement("button");
+    b.className = "ghost"; b.textContent = "Read label";
+    b.addEventListener("click", function () { openModal(a); });
+    d.appendChild(b);
+    return d;
+  }
+  function openModal(a) {
+    $("mImg").src = pic(a); $("mImg").alt = a.name;
+    $("mT").textContent = a.name;
+    $("mD").textContent = a.desc + " " + a.material + ", " + a.origin + ", " + a.period + ". On view in " + a.room + ".";
+    $("modal").classList.add("open");
+  }
+  $("mX").addEventListener("click", function () { $("modal").classList.remove("open"); });
+  $("modal").addEventListener("click", function (e) { if (e.target === $("modal")) $("modal").classList.remove("open"); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") $("modal").classList.remove("open"); });
+
+  // Feature 1: page routing (hash) so each section behaves as its own page
+  function route() {
+    var h = (location.hash || "#home").slice(1);
+    if (!$(h) || !$(h).classList.contains("page")) h = "home";
+    document.querySelectorAll(".page").forEach(function (p) { p.classList.toggle("on", p.id === h); });
+    document.querySelectorAll("nav a").forEach(function (a) { a.classList.toggle("on", a.getAttribute("href") === "#" + h); });
+    $("navList").classList.remove("open");
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener("hashchange", route);
+
+  // Feature 2: mobile menu and dark mode
+  $("menu").addEventListener("click", function () { $("navList").classList.toggle("open"); });
+  var root = document.documentElement;
+  function setTheme(dark) { root.setAttribute("data-theme", dark ? "dark" : "light"); $("theme").textContent = dark ? "Light mode" : "Dark mode"; }
+  setTheme(window.matchMedia("(prefers-color-scheme: dark)").matches);
+  $("theme").addEventListener("click", function () { setTheme(root.getAttribute("data-theme") !== "dark"); });
+
+  // Home: object of the day
+  var pick = data[new Date().getDate() % data.length];
+  $("dayBox").innerHTML = '<img src="' + pic(pick) + '" alt="' + pick.name + '"><h3 style="margin:.2rem 0 .6rem">' + pick.name + '</h3><dl><dt>Origin</dt><dd>' + pick.origin + '</dd><dt>Date</dt><dd>' + pick.period + '</dd><dt>Material</dt><dd>' + pick.material + '</dd><dt>On view</dt><dd>' + pick.room + '</dd></dl>';
+
+  // Collections by era
+  var eras = [];
+  data.forEach(function (a) { if (eras.indexOf(a.era) < 0) eras.push(a.era); });
+  eras.forEach(function (e) {
+    var sec = document.createElement("section");
+    var items = data.filter(function (a) { return a.era === e; });
+    sec.innerHTML = "<h2>" + e + "</h2><ul>" + items.map(function (a) { return "<li>" + a.name + " (" + a.origin + ")</li>"; }).join("") + "</ul>";
+    $("colList").appendChild(sec);
+    $("colTable").insertAdjacentHTML("beforeend", "<tr><td>" + e + "</td><td>" + items.length + "</td></tr>");
+  });
+
+  // Feature 3: gallery room tabs
+  var rooms = [];
+  data.forEach(function (a) { if (rooms.indexOf(a.room) < 0) rooms.push(a.room); });
+  rooms.sort().forEach(function (r, i) {
+    var b = document.createElement("button");
+    b.textContent = r; if (i === 0) b.className = "on";
+    var g = document.createElement("div");
+    g.className = "grid"; g.hidden = i !== 0;
+    data.filter(function (a) { return a.room === r; }).forEach(function (a) { g.appendChild(card(a)); });
+    b.addEventListener("click", function () {
+      document.querySelectorAll("#tabs button").forEach(function (x) { x.classList.remove("on"); });
+      document.querySelectorAll("#rooms .grid").forEach(function (x) { x.hidden = true; });
+      b.classList.add("on"); g.hidden = false;
+    });
+    $("tabs").appendChild(b); $("rooms").appendChild(g);
+  });
+
+  // Feature 4: artifact search and category filter
+  $("cf").innerHTML = '<option value="all">All categories</option>' + cats.map(function (c) { return '<option value="' + c.id + '">' + c.title + '</option>'; }).join("");
+  data.forEach(function (a) {
+    var tr = document.createElement("tr");
+    tr.innerHTML = "<td>" + a.id + "</td><td>" + a.name + "</td><td>" + a.catTitle + "</td><td>" + a.origin + "</td><td>" + a.period + "</td><td>" + a.material + "</td><td>" + a.room + "</td>";
+    tr.dataset.cat = a.cat; $("tbody").appendChild(tr);
+    var c = card(a); c.dataset.cat = a.cat; c.dataset.text = (a.name + " " + a.origin + " " + a.desc).toLowerCase();
+    $("artCards").appendChild(c);
+  });
+  function filter() {
+    var q = $("q").value.trim().toLowerCase(), cat = $("cf").value, n = 0;
+    document.querySelectorAll("#tbody tr").forEach(function (r) {
+      var ok = (cat === "all" || r.dataset.cat === cat) && r.textContent.toLowerCase().indexOf(q) > -1;
+      r.hidden = !ok; if (ok) n++;
+    });
+    document.querySelectorAll("#artCards .card").forEach(function (c) {
+      c.hidden = !((cat === "all" || c.dataset.cat === cat) && c.dataset.text.indexOf(q) > -1);
+    });
+    $("count").textContent = n + " of " + data.length + " shown";
+    $("none").hidden = n !== 0;
+  }
+  $("q").addEventListener("input", filter); $("cf").addEventListener("change", filter); filter();
+
+  // Feature 5: category navigation
+  cats.forEach(function (c) {
+    var items = data.filter(function (a) { return a.cat === c.id; });
+    var l = document.createElement("a");
+    l.href = "#categories"; l.innerHTML = "<strong>" + c.title + "</strong>" + items.length + (items.length === 1 ? " object" : " objects");
+    var sec = document.createElement("section"); sec.id = "cat-" + c.id; sec.hidden = false;
+    sec.innerHTML = "<h2>" + c.title + "</h2>";
+    var g = document.createElement("div"); g.className = "grid";
+    items.forEach(function (a) { g.appendChild(card(a)); });
+    sec.appendChild(g);
+    l.addEventListener("click", function (e) { e.preventDefault(); sec.scrollIntoView({ behavior: "smooth" }); });
+    $("catNav").appendChild(l); $("catList").appendChild(sec);
+  });
+
+  // XML well-formedness check
+  function check(text) {
+    var d = new DOMParser().parseFromString(text, "application/xml");
+    var e = d.getElementsByTagName("parsererror");
+    return e.length ? { ok: false, msg: e[0].textContent.split("\n")[0] } : { ok: true, doc: d };
+  }
+  $("parseBtn").addEventListener("click", function () {
+    var r = check(raw);
+    $("xmlOut").textContent = raw;
+    $("xmlStatus").textContent = r.ok ? "Well-formed: " + r.doc.getElementsByTagName("category").length + " categories and " + r.doc.getElementsByTagName("artifact").length + " artifacts found." : "Not well-formed: " + r.msg;
+  });
+  $("checkBtn").addEventListener("click", function () {
+    var r = check($("xmlIn").value);
+    $("xmlCheck").textContent = r.ok ? "This XML is well-formed." : "Error: " + r.msg;
+  });
+
+  // Feature 6: contact form validation
+  var rules = {
+    name: function (v) { return /^[A-Za-z .'-]{3,}$/.test(v) ? "" : "Enter your full name using letters only."; },
+    email: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? "" : "Enter an email like name@example.com."; },
+    phone: function (v) { return /^[6-9]\d{9}$/.test(v) ? "" : "Enter a 10-digit mobile number."; },
+    topic: function (v) { return v ? "" : "Choose a topic."; },
+    msg: function (v) { return v.length >= 20 ? "" : "Write at least 20 characters."; }
+  };
+  var form = $("form");
+  function validate(f) {
+    var m = rules[f.name](f.value.trim());
+    f.classList.toggle("bad", !!m); f.nextElementSibling.textContent = m;
+    return !m;
+  }
+  Object.keys(rules).forEach(function (n) { form.elements[n].addEventListener("blur", function () { validate(this); }); });
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var good = true;
+    Object.keys(rules).forEach(function (n) { if (!validate(form.elements[n])) good = false; });
+    $("ok").style.display = good ? "block" : "none";
+    if (good) { $("ok").textContent = "Thank you, " + form.elements.name.value.trim().split(" ")[0] + ". Your message has been sent."; form.reset(); }
+  });
+
+  route();
+})();
+</script>
+</body>
+</html>
